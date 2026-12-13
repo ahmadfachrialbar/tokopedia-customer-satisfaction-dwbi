@@ -34,10 +34,10 @@
 ## Phase 6 — Data Mining Implementation
 - [x] Implement `notebooks/02_modeling.ipynb` and `notebooks/03_model_evaluation.ipynb`
 - [x] Train DummyClassifier, Logistic Regression, LinearSVC and save artifacts/metrics
-- [ ] Commit and push Phase 6
+- [x] Commit and push Phase 6 (`ef19c05`)
 
 ## Phase 7 — Prediction Integration
-- [ ] Populate `fact_review_prediction` in MySQL and validate FK/counts
+- [x] Populate `fact_review_prediction` in MySQL and validate FK/counts
 - [ ] Commit and push Phase 7
 
 ## Phase 8 — Tableau Dashboard

@@ -11,8 +11,8 @@ Branch: `main`
 | PHASE 3 | Completed | `459ab24` | Pushed & Synced | Data Warehouse Design & MySQL DDL |
 | PHASE 4 | Completed | `23b18fb` | Pushed & Synced | Pentaho ETL Implementation |
 | PHASE 5 | Completed | `7d038a0` | Pushed & Synced | KPI SQL Implementation |
-| PHASE 6 | In Progress | - | - | Data Mining Modeling & Evaluation |
-| PHASE 7 | Pending | - | - | Prediction Integration to MySQL |
+| PHASE 6 | Completed | `ef19c05` | Pushed & Synced | Data Mining Modeling & Evaluation |
+| PHASE 7 | In Progress | - | - | Prediction Integration to MySQL |
 | PHASE 8 | Pending | - | - | Tableau Dashboard |
 | PHASE 9 | Pending | - | - | Report Documentation |
 | PHASE 10 | Pending | - | - | Final Testing & Demo |

@@ -1,0 +1,37 @@
+# Secrets & Environment
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ETL Logs & Temp (may contain runtime paths or connection info)
+etl/logs/*.log
+etl/logs/*.txt
+*.tmp
+*.bak
+
+# Large binary / model artifacts (track metrics/reports, ignore >50MB binaries if needed)
+*.h5
+*.pt
+*.pth
+
+# Tableau temp files
+tableau/**/*.twb~
+tableau/**/*.twbx~

@@ -13,6 +13,6 @@ Branch: `main`
 | PHASE 5 | Completed | `7d038a0` | Pushed & Synced | KPI SQL Implementation |
 | PHASE 6 | Completed | `ef19c05` | Pushed & Synced | Data Mining Modeling & Evaluation |
 | PHASE 7 | In Progress | - | - | Prediction Integration to MySQL |
-| PHASE 8 | Pending | - | - | Tableau Dashboard |
-| PHASE 9 | Pending | - | - | Report Documentation |
-| PHASE 10 | Pending | - | - | Final Testing & Demo |
+| PHASE 8 | Completed (Workbook & Screenshots; URL Pending) | `b4af429` | Pushed & Synced | Tableau `.twb`/`.twbx`, 4 screenshots, specs, KPI mapping, & CSV exports |
+| PHASE 9 | Completed (Draft; Placeholders Pending) | `692fcee` | Pushed & Synced | `academic_report.md/.docx` & AI evidence template |
+| PHASE 10 | Completed (Backend/ML/SQL Passed) | Pending Commit | Pending Push | Final testing report, demo script, Indonesian `README.md` |

@@ -11,10 +11,10 @@
 ## Phase 1 — Data Audit & EDA
 - [x] Run `notebooks/01_eda.ipynb`
 - [x] Generate EDA visualizations and `docs/data_dictionary.md`, `docs/eda_summary.md`, `docs/eda_findings.md`
-- [ ] Commit and push Phase 1
+- [x] Commit and push Phase 1 (`19f33c8`)
 
 ## Phase 2 — Business Analysis & KPI
-- [ ] Create `docs/kpi_definition.md` with 8 KPIs, targets, formulas, and actuals
+- [x] Create `docs/kpi_definition.md` with 8 KPIs, targets, formulas, and actuals
 - [ ] Commit and push Phase 2
 
 ## Phase 3 — Data Warehouse Design

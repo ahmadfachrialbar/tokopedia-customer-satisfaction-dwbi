@@ -1,0 +1,12 @@
+{
+  "selected_model": "LogisticRegression (balanced, text+cat)",
+  "group_split_eval": {
+    "test_size": 9057,
+    "neg_count": 291,
+    "precision_neg": 0.3298,
+    "recall_neg": 0.8557,
+    "f1_neg": 0.4761,
+    "pr_auc": 0.5603,
+    "roc_auc": 0.9637
+  }
+}

@@ -29,11 +29,11 @@
 
 ## Phase 5 — KPI SQL Implementation
 - [x] Implement `database/06_kpi_views.sql` and validate against EDA
-- [ ] Commit and push Phase 5
+- [x] Commit and push Phase 5 (`7d038a0`)
 
 ## Phase 6 — Data Mining Implementation
-- [ ] Implement `notebooks/02_modeling.ipynb` and `notebooks/03_model_evaluation.ipynb`
-- [ ] Train DummyClassifier, Logistic Regression, LinearSVC and save artifacts/metrics
+- [x] Implement `notebooks/02_modeling.ipynb` and `notebooks/03_model_evaluation.ipynb`
+- [x] Train DummyClassifier, Logistic Regression, LinearSVC and save artifacts/metrics
 - [ ] Commit and push Phase 6
 
 ## Phase 7 — Prediction Integration

@@ -1,0 +1,26 @@
+{
+  "selected_model": "LogisticRegression (balanced, text+cat)",
+  "test_size": 8122,
+  "confusion_matrix": {
+    "tn": 7618,
+    "fp": 319,
+    "fn": 39,
+    "tp": 146
+  },
+  "accuracy": 0.9559,
+  "precision_negative": 0.314,
+  "recall_negative": 0.7892,
+  "f1_negative": 0.4492,
+  "macro_f1": 0.7131,
+  "pr_auc": 0.4839,
+  "roc_auc": 0.9544,
+  "group_split_eval": {
+    "test_size": 9057,
+    "neg_count": 291,
+    "precision_neg": 0.3298,
+    "recall_neg": 0.8557,
+    "f1_neg": 0.4761,
+    "pr_auc": 0.5603,
+    "roc_auc": 0.9637
+  }
+}

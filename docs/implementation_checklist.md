@@ -6,11 +6,11 @@
 - [x] Initialize Git repository and configure remote `origin`
 - [x] Create modular project folder structure
 - [x] Create `README.md`, `.gitignore`, `docs/environment.md`, `docs/project_progress.md`
-- [ ] Commit and push Phase 0 to GitHub
+- [x] Commit and push Phase 0 to GitHub (`1d65c7c`)
 
 ## Phase 1 — Data Audit & EDA
-- [ ] Run `notebooks/01_eda.ipynb`
-- [ ] Generate EDA visualizations and `docs/data_dictionary.md`, `docs/eda_summary.md`, `docs/eda_findings.md`
+- [x] Run `notebooks/01_eda.ipynb`
+- [x] Generate EDA visualizations and `docs/data_dictionary.md`, `docs/eda_summary.md`, `docs/eda_findings.md`
 - [ ] Commit and push Phase 1
 
 ## Phase 2 — Business Analysis & KPI

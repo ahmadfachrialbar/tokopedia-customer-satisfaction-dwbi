@@ -1,0 +1,136 @@
+{
+  "total_rows": 40607,
+  "total_columns": 8,
+  "columns": [
+    "text",
+    "rating",
+    "category",
+    "product_name",
+    "product_id",
+    "sold",
+    "shop_id",
+    "product_url"
+  ],
+  "missing_values": {
+    "text": 0,
+    "rating": 0,
+    "category": 0,
+    "product_name": 0,
+    "product_id": 0,
+    "sold": 14,
+    "shop_id": 0,
+    "product_url": 0
+  },
+  "duplicate_entire_rows": 0,
+  "duplicate_subset_rows": 0,
+  "unique_categories": 5,
+  "unique_products": 3664,
+  "unique_shops": 158,
+  "invalid_rating_count": 0,
+  "rating_distribution": {
+    "1": 543,
+    "2": 382,
+    "3": 1825,
+    "4": 7546,
+    "5": 30311
+  },
+  "average_rating": 4.642574,
+  "positive_reviews_count": 37857,
+  "positive_review_rate_pct": 93.2278,
+  "negative_reviews_count": 925,
+  "negative_review_rate_pct": 2.2779,
+  "low_rating_reviews_count": 2750,
+  "low_rating_rate_pct": 6.7722,
+  "products_with_negative_reviews_count": 453,
+  "products_with_negative_reviews_rate_pct": 12.3635,
+  "empty_text_count": 0,
+  "review_text_completeness_pct": 100.0,
+  "html_entity_count": 682,
+  "sold_null_count": 14,
+  "sold_non_numeric_samples": [
+    "2,9rb",
+    "1,2rb",
+    "12rb",
+    "2,5rb",
+    "1,1rb",
+    "2,7rb",
+    "2,2rb",
+    "3,4rb",
+    "1,7rb",
+    "8,9rb",
+    "4,4rb",
+    "2rb",
+    "1rb",
+    "1,6rb",
+    "broken",
+    "1,3rb",
+    "3,2rb",
+    "3,9rb",
+    "5,6rb",
+    "11,5rb"
+  ],
+  "product_id_conflicts": {
+    "product_name": 0,
+    "category": 0,
+    "shop_id": 0,
+    "product_url": 0,
+    "sold": 0
+  },
+  "text_length_stats": {
+    "count": 40607.0,
+    "mean": 55.37,
+    "std": 44.29,
+    "min": 5.0,
+    "25%": 32.0,
+    "50%": 43.0,
+    "75%": 63.0,
+    "max": 1274.0
+  },
+  "category_breakdown": {
+    "elektronik": {
+      "total_reviews": 15897,
+      "avg_rating": 4.7575,
+      "positive_rate_pct": 96.276,
+      "negative_rate_pct": 1.1826,
+      "low_rating_rate_pct": 3.724,
+      "unique_products": 821,
+      "unique_shops": 19
+    },
+    "fashion": {
+      "total_reviews": 8910,
+      "avg_rating": 4.6745,
+      "positive_rate_pct": 93.6364,
+      "negative_rate_pct": 2.1661,
+      "low_rating_rate_pct": 6.3636,
+      "unique_products": 1520,
+      "unique_shops": 46
+    },
+    "olahraga": {
+      "total_reviews": 7838,
+      "avg_rating": 4.5797,
+      "positive_rate_pct": 92.6639,
+      "negative_rate_pct": 1.212,
+      "low_rating_rate_pct": 7.3361,
+      "unique_products": 542,
+      "unique_shops": 6
+    },
+    "handphone": {
+      "total_reviews": 6136,
+      "avg_rating": 4.3784,
+      "positive_rate_pct": 85.0717,
+      "negative_rate_pct": 6.9263,
+      "low_rating_rate_pct": 14.9283,
+      "unique_products": 721,
+      "unique_shops": 50
+    },
+    "pertukangan": {
+      "total_reviews": 1826,
+      "avg_rating": 4.6435,
+      "positive_rate_pct": 94.5235,
+      "negative_rate_pct": 1.3143,
+      "low_rating_rate_pct": 5.4765,
+      "unique_products": 60,
+      "unique_shops": 38
+    }
+  }
+}

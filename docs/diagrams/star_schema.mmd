@@ -1,0 +1,66 @@
+erDiagram
+    DIM_PRODUCT ||--o{ FACT_REVIEW : "product_key"
+    DIM_SHOP ||--o{ FACT_REVIEW : "shop_key"
+    DIM_CATEGORY ||--o{ FACT_REVIEW : "category_key"
+    DIM_RATING ||--o{ FACT_REVIEW : "rating_key"
+    DIM_SHOP ||--o{ DIM_PRODUCT : "shop_key"
+    DIM_CATEGORY ||--o{ DIM_PRODUCT : "category_key"
+    FACT_REVIEW ||--o{ FACT_REVIEW_PREDICTION : "review_key"
+
+    DIM_SHOP {
+        int shop_key PK
+        bigint shop_id UK
+    }
+
+    DIM_CATEGORY {
+        int category_key PK
+        varchar category_name UK
+        varchar standard_category
+        varchar category_group
+        varchar category_source
+    }
+
+    DIM_RATING {
+        tinyint rating_key PK
+        tinyint rating_value UK
+        varchar rating_label
+        boolean is_positive
+        boolean is_low_rating
+        boolean is_negative
+    }
+
+    DIM_PRODUCT {
+        int product_key PK
+        bigint product_id UK
+        varchar product_name
+        varchar product_url
+        int shop_key FK
+        int category_key FK
+        int sold_count_snapshot
+    }
+
+    FACT_REVIEW {
+        bigint review_key PK
+        char source_review_id UK
+        int product_key FK
+        int shop_key FK
+        int category_key FK
+        tinyint rating_key FK
+        text review_text
+        int review_text_length
+        tinyint review_count
+        tinyint low_rating_flag
+        tinyint negative_review_flag
+        timestamp loaded_at
+    }
+
+    FACT_REVIEW_PREDICTION {
+        bigint prediction_key PK
+        bigint review_key FK
+        varchar model_version
+        tinyint predicted_negative_flag
+        decimal negative_probability
+        tinyint actual_negative_flag
+        tinyint is_correct
+        datetime prediction_timestamp
+    }

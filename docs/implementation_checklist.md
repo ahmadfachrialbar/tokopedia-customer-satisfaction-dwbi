@@ -15,11 +15,11 @@
 
 ## Phase 2 — Business Analysis & KPI
 - [x] Create `docs/kpi_definition.md` with 8 KPIs, targets, formulas, and actuals
-- [ ] Commit and push Phase 2
+- [x] Commit and push Phase 2 (`b47f926`)
 
 ## Phase 3 — Data Warehouse Design
-- [ ] Create `docs/star_schema.md`, `docs/diagrams/star_schema.mmd`, and modular DDL (`database/01`..`07`)
-- [ ] Execute DDL on MariaDB/MySQL and validate schema
+- [x] Create `docs/star_schema.md`, `docs/diagrams/star_schema.mmd`, and modular DDL (`database/01`..`07`)
+- [x] Execute DDL on MariaDB/MySQL and validate schema
 - [ ] Commit and push Phase 3
 
 ## Phase 4 — Pentaho ETL Implementation

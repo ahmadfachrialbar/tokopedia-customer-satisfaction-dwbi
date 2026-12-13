@@ -7,8 +7,8 @@ Branch: `main`
 |---|---|---|---|---|
 | PHASE 0 | Completed | `1d65c7c` | Pushed & Synced | Project initialization & workspace setup |
 | PHASE 1 | Completed | `19f33c8` | Pushed & Synced | Data Audit & EDA |
-| PHASE 2 | In Progress | - | - | BSC & KPI Definition |
-| PHASE 3 | Pending | - | - | Data Warehouse Design & MySQL DDL |
+| PHASE 2 | Completed | `b47f926` | Pushed & Synced | BSC & KPI Definition |
+| PHASE 3 | In Progress | - | - | Data Warehouse Design & MySQL DDL |
 | PHASE 4 | Pending | - | - | Pentaho ETL Implementation |
 | PHASE 5 | Pending | - | - | KPI SQL Implementation |
 | PHASE 6 | Pending | - | - | Data Mining Modeling & Evaluation |

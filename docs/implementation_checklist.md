@@ -20,11 +20,11 @@
 ## Phase 3 — Data Warehouse Design
 - [x] Create `docs/star_schema.md`, `docs/diagrams/star_schema.mmd`, and modular DDL (`database/01`..`07`)
 - [x] Execute DDL on MariaDB/MySQL and validate schema
-- [ ] Commit and push Phase 3
+- [x] Commit and push Phase 3 (`459ab24`)
 
 ## Phase 4 — Pentaho ETL Implementation
-- [ ] Create `.ktr` transformations and `.kjb` job in `etl/`
-- [ ] Test execution / idempotent rerun and document in `etl/README.md` and `docs/etl_documentation.md`
+- [x] Create `.ktr` transformations and `.kjb` job in `etl/`
+- [x] Test execution / idempotent rerun and document in `etl/README.md` and `docs/etl_documentation.md`
 - [ ] Commit and push Phase 4
 
 ## Phase 5 — KPI SQL Implementation

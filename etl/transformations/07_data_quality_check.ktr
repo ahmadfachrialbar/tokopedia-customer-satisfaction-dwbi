@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>07_data_quality_check</name>
+    <description>Tokopedia DWBI ETL - 07_data_quality_check</description>
+    <extended_description/>
+    <trans_version>1.0</trans_version>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+    <parameters>
+      <parameter><name>DB_HOST</name><default_value>localhost</default_value><description>MySQL Host</description></parameter>
+      <parameter><name>DB_PORT</name><default_value>3306</default_value><description>MySQL Port</description></parameter>
+      <parameter><name>DB_NAME</name><default_value>tokopedia_dw</default_value><description>MySQL Database</description></parameter>
+      <parameter><name>DB_USER</name><default_value>root</default_value><description>MySQL User</description></parameter>
+      <parameter><name>DB_PASSWORD</name><default_value/><description>MySQL Password</description></parameter>
+    </parameters>
+    <maxdate><connection/><table/><field/><offset>0.0</offset><maxdiff>0.0</maxdiff></maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies/>
+    <partitionschemas/>
+    <slaveservers/>
+    <clusterschemas/>
+    <created_user>-</created_user>
+    <created_date>2026/12/13 17:45:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/13 17:45:00.000</modified_date>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads/>
+  <connection>
+    <name>tokopedia_dw_mysql</name>
+    <server>${DB_HOST}</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>${DB_NAME}</database>
+    <port>${DB_PORT}</port>
+    <username>${DB_USER}</username>
+    <password>${DB_PASSWORD}</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute><code>EXTRA_OPTION_MYSQL.allowPublicKeyRetrieval</code><attribute>true</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.characterEncoding</code><attribute>UTF-8</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.serverTimezone</code><attribute>UTC</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useSSL</code><attribute>false</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useUnicode</code><attribute>true</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_LOWERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_UPPERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>IS_CLUSTERED</code><attribute>N</attribute></attribute>
+      <attribute><code>PORT_NUMBER</code><attribute>${DB_PORT}</attribute></attribute>
+      <attribute><code>PRESERVE_RESERVED_WORD_CASE</code><attribute>Y</attribute></attribute>
+      <attribute><code>QUOTE_ALL_FIELDS</code><attribute>N</attribute></attribute>
+      <attribute><code>STREAM_RESULTS</code><attribute>Y</attribute></attribute>
+      <attribute><code>SUPPORTS_BOOLEAN_DATA_TYPE</code><attribute>Y</attribute></attribute>
+      <attribute><code>SUPPORTS_TIMESTAMP_DATA_TYPE</code><attribute>Y</attribute></attribute>
+      <attribute><code>USE_POOLING</code><attribute>N</attribute></attribute>
+    </attributes>
+  </connection>
+  <order>
+    <hop><from>Compute Reconciliation Metrics</from><to>Write Batch Log</to><enabled>Y</enabled></hop>
+    <hop><from>Compute Reconciliation Metrics</from><to>Log DQ Summary</to><enabled>Y</enabled></hop>
+  </order>
+  <step>
+    <name>Compute Reconciliation Metrics</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>tokopedia_dw_mysql</connection>
+    <sql>SELECT
+  'run_tokopedia_dw' AS job_name,
+  CASE
+    WHEN (SELECT COUNT(*) FROM fact_review) &gt; 0
+     AND (SELECT COUNT(*) FROM fact_review f LEFT JOIN dim_product p ON f.product_key = p.product_key WHERE p.product_key IS NULL) = 0
+     AND (SELECT COUNT(*) FROM fact_review f LEFT JOIN dim_shop s ON f.shop_key = s.shop_key WHERE s.shop_key IS NULL) = 0
+     AND (SELECT COUNT(*) FROM fact_review f LEFT JOIN dim_category c ON f.category_key = c.category_key WHERE c.category_key IS NULL) = 0
+     AND (SELECT COUNT(*) FROM fact_review f LEFT JOIN dim_rating r ON f.rating_key = r.rating_key WHERE r.rating_key IS NULL) = 0
+    THEN 'SUCCESS'
+    ELSE 'FAILED'
+  END AS status,
+  (SELECT COUNT(*) FROM staging_tokopedia_reviews) AS staging_row_count,
+  (SELECT COUNT(*) FROM staging_tokopedia_reviews WHERE is_valid = 1) AS valid_row_count,
+  (SELECT COUNT(*) FROM etl_reject_log) AS reject_row_count,
+  (SELECT COUNT(*) FROM fact_review) AS fact_row_count,
+  NOW() AS finished_at,
+  CONCAT('dim_product=', (SELECT COUNT(*) FROM dim_product), ', dim_shop=', (SELECT COUNT(*) FROM dim_shop), ', dim_category=', (SELECT COUNT(*) FROM dim_category)) AS notes</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <attributes/>
+    <GUI><xloc>140</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>Write Batch Log</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>tokopedia_dw_mysql</connection>
+    <schema/>
+    <table>etl_batch_log</table>
+    <commit>10</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>N</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field><column_name>job_name</column_name><stream_name>job_name</stream_name></field>
+      <field><column_name>status</column_name><stream_name>status</stream_name></field>
+      <field><column_name>source_row_count</column_name><stream_name>staging_row_count</stream_name></field>
+      <field><column_name>staging_row_count</column_name><stream_name>staging_row_count</stream_name></field>
+      <field><column_name>valid_row_count</column_name><stream_name>valid_row_count</stream_name></field>
+      <field><column_name>reject_row_count</column_name><stream_name>reject_row_count</stream_name></field>
+      <field><column_name>fact_row_count</column_name><stream_name>fact_row_count</stream_name></field>
+      <field><column_name>finished_at</column_name><stream_name>finished_at</stream_name></field>
+      <field><column_name>notes</column_name><stream_name>notes</stream_name></field>
+    </fields>
+    <attributes/>
+    <GUI><xloc>380</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>Log DQ Summary</name>
+    <type>WriteToLog</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <loglevel>log_level_basic</loglevel>
+    <displayHeader>Y</displayHeader>
+    <limitRows>N</limitRows>
+    <limitRowsNumber>0</limitRowsNumber>
+    <logmessage>ETL Data Quality &amp; Reconciliation Summary:</logmessage>
+    <fields>
+      <field><name>job_name</name></field>
+      <field><name>status</name></field>
+      <field><name>staging_row_count</name></field>
+      <field><name>valid_row_count</name></field>
+      <field><name>reject_row_count</name></field>
+      <field><name>fact_row_count</name></field>
+      <field><name>notes</name></field>
+    </fields>
+    <attributes/>
+    <GUI><xloc>380</xloc><yloc>240</yloc><draw>Y</draw></GUI>
+  </step>
+  <step_error_handling/>
+  <slave-step-copy-partition-distribution/>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>

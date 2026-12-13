@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>06_load_fact_review</name>
+    <description>Tokopedia DWBI ETL - 06_load_fact_review</description>
+    <extended_description/>
+    <trans_version>1.0</trans_version>
+    <trans_type>Normal</trans_type>
+    <directory>/</directory>
+    <parameters>
+      <parameter><name>DB_HOST</name><default_value>localhost</default_value><description>MySQL Host</description></parameter>
+      <parameter><name>DB_PORT</name><default_value>3306</default_value><description>MySQL Port</description></parameter>
+      <parameter><name>DB_NAME</name><default_value>tokopedia_dw</default_value><description>MySQL Database</description></parameter>
+      <parameter><name>DB_USER</name><default_value>root</default_value><description>MySQL User</description></parameter>
+      <parameter><name>DB_PASSWORD</name><default_value/><description>MySQL Password</description></parameter>
+    </parameters>
+    <maxdate><connection/><table/><field/><offset>0.0</offset><maxdiff>0.0</maxdiff></maxdate>
+    <size_rowset>10000</size_rowset>
+    <sleep_time_empty>50</sleep_time_empty>
+    <sleep_time_full>50</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>50000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <capture_step_performance>N</capture_step_performance>
+    <step_performance_capturing_delay>1000</step_performance_capturing_delay>
+    <step_performance_capturing_size_limit>100</step_performance_capturing_size_limit>
+    <dependencies/>
+    <partitionschemas/>
+    <slaveservers/>
+    <clusterschemas/>
+    <created_user>-</created_user>
+    <created_date>2026/12/13 17:45:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/12/13 17:45:00.000</modified_date>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads/>
+  <connection>
+    <name>tokopedia_dw_mysql</name>
+    <server>${DB_HOST}</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>${DB_NAME}</database>
+    <port>${DB_PORT}</port>
+    <username>${DB_USER}</username>
+    <password>${DB_PASSWORD}</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute><code>EXTRA_OPTION_MYSQL.allowPublicKeyRetrieval</code><attribute>true</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.characterEncoding</code><attribute>UTF-8</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.serverTimezone</code><attribute>UTC</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useSSL</code><attribute>false</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useUnicode</code><attribute>true</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_LOWERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_UPPERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>IS_CLUSTERED</code><attribute>N</attribute></attribute>
+      <attribute><code>PORT_NUMBER</code><attribute>${DB_PORT}</attribute></attribute>
+      <attribute><code>PRESERVE_RESERVED_WORD_CASE</code><attribute>Y</attribute></attribute>
+      <attribute><code>QUOTE_ALL_FIELDS</code><attribute>N</attribute></attribute>
+      <attribute><code>STREAM_RESULTS</code><attribute>Y</attribute></attribute>
+      <attribute><code>SUPPORTS_BOOLEAN_DATA_TYPE</code><attribute>Y</attribute></attribute>
+      <attribute><code>SUPPORTS_TIMESTAMP_DATA_TYPE</code><attribute>Y</attribute></attribute>
+      <attribute><code>USE_POOLING</code><attribute>N</attribute></attribute>
+    </attributes>
+  </connection>
+  <order>
+    <hop><from>Read Staging Reviews</from><to>Lookup product_key</to><enabled>Y</enabled></hop>
+    <hop><from>Lookup product_key</from><to>Lookup shop_key</to><enabled>Y</enabled></hop>
+    <hop><from>Lookup shop_key</from><to>Lookup category_key</to><enabled>Y</enabled></hop>
+    <hop><from>Lookup category_key</from><to>Lookup rating_key</to><enabled>Y</enabled></hop>
+    <hop><from>Lookup rating_key</from><to>Upsert fact_review</to><enabled>Y</enabled></hop>
+  </order>
+  <step>
+    <name>Read Staging Reviews</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>tokopedia_dw_mysql</connection>
+    <sql>SELECT
+  SHA2(CONCAT_WS('|', product_id, shop_id, rating, TRIM(raw_text)), 256) AS source_review_id,
+  product_id,
+  shop_id,
+  category,
+  rating,
+  REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(TRIM(raw_text), '&amp;amp;', '&amp;'), '&amp;quot;', '"'), '&amp;#39;', ''''), '&amp;lt;', '&lt;'), '&amp;gt;', '&gt;'), '&amp;nbsp;', ' ') AS review_text,
+  CHAR_LENGTH(TRIM(raw_text)) AS review_text_length,
+  1 AS review_count,
+  CASE WHEN rating &lt;= 3 THEN 1 ELSE 0 END AS low_rating_flag,
+  CASE WHEN rating &lt;= 2 THEN 1 ELSE 0 END AS negative_review_flag
+FROM staging_tokopedia_reviews
+WHERE is_valid = 1</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <attributes/>
+    <GUI><xloc>100</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>Lookup product_key</name>
+    <type>DBLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>tokopedia_dw_mysql</connection>
+    <cache>Y</cache>
+    <cache_load_all>Y</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema/>
+      <table>dim_product</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key><name>product_id</name><field>product_id</field><condition>=</condition><name2/></key>
+      <value><name>product_key</name><rename>product_key</rename><default/><type>Integer</type></value>
+    </lookup>
+    <attributes/>
+    <GUI><xloc>260</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>Lookup shop_key</name>
+    <type>DBLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>tokopedia_dw_mysql</connection>
+    <cache>Y</cache>
+    <cache_load_all>Y</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema/>
+      <table>dim_shop</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key><name>shop_id</name><field>shop_id</field><condition>=</condition><name2/></key>
+      <value><name>shop_key</name><rename>shop_key</rename><default/><type>Integer</type></value>
+    </lookup>
+    <attributes/>
+    <GUI><xloc>420</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>Lookup category_key</name>
+    <type>DBLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>tokopedia_dw_mysql</connection>
+    <cache>Y</cache>
+    <cache_load_all>Y</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema/>
+      <table>dim_category</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key><name>category</name><field>category_name</field><condition>=</condition><name2/></key>
+      <value><name>category_key</name><rename>category_key</rename><default/><type>Integer</type></value>
+    </lookup>
+    <attributes/>
+    <GUI><xloc>580</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>Lookup rating_key</name>
+    <type>DBLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>tokopedia_dw_mysql</connection>
+    <cache>Y</cache>
+    <cache_load_all>Y</cache_load_all>
+    <cache_size>0</cache_size>
+    <lookup>
+      <schema/>
+      <table>dim_rating</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>Y</eat_row_on_failure>
+      <key><name>rating</name><field>rating_value</field><condition>=</condition><name2/></key>
+      <value><name>rating_key</name><rename>rating_key</rename><default/><type>Integer</type></value>
+    </lookup>
+    <attributes/>
+    <GUI><xloc>740</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>
+
+  <step>
+    <name>Upsert fact_review</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning><method>none</method><schema_name/></partitioning>
+    <connection>tokopedia_dw_mysql</connection>
+    <commit>1000</commit>
+    <update_bypassed>Y</update_bypassed>
+    <lookup>
+      <schema/>
+      <table>fact_review</table>
+      <key><name>source_review_id</name><field>source_review_id</field><condition>=</condition><name2/></key>
+      <value><name>source_review_id</name><rename>source_review_id</rename><update>N</update></value>
+      <value><name>product_key</name><rename>product_key</rename><update>N</update></value>
+      <value><name>shop_key</name><rename>shop_key</rename><update>N</update></value>
+      <value><name>category_key</name><rename>category_key</rename><update>N</update></value>
+      <value><name>rating_key</name><rename>rating_key</rename><update>N</update></value>
+      <value><name>review_text</name><rename>review_text</rename><update>N</update></value>
+      <value><name>review_text_length</name><rename>review_text_length</rename><update>N</update></value>
+      <value><name>review_count</name><rename>review_count</rename><update>N</update></value>
+      <value><name>low_rating_flag</name><rename>low_rating_flag</rename><update>N</update></value>
+      <value><name>negative_review_flag</name><rename>negative_review_flag</rename><update>N</update></value>
+    </lookup>
+    <attributes/>
+    <GUI><xloc>900</xloc><yloc>120</yloc><draw>Y</draw></GUI>
+  </step>
+  <step_error_handling/>
+  <slave-step-copy-partition-distribution/>
+  <slave_transformation>N</slave_transformation>
+  <attributes/>
+</transformation>

@@ -83,6 +83,22 @@ Untuk melatih ulang model dari awal, jalankan `notebooks/02_modeling.ipynb` lalu
 
 ---
 
+## Preview Dashboard Tableau
+
+### 1. Executive Overview
+![Executive Overview](tableau/screenshots/01_executive_overview.png)
+
+### 2. Category Performance
+![Category Performance](tableau/screenshots/02_category_performance.png)
+
+### 3. Product & Shop Analysis
+![Product & Shop Analysis](tableau/screenshots/03_product_shop_analysis.png)
+
+### 4. Predictive Insights
+![Predictive Insights](tableau/screenshots/04_predictive_insights.png)
+
+---
+
 ## Indeks Dokumentasi
 
 - [Progress Tracker Proyek](docs/project_progress.md)

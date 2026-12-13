@@ -41,8 +41,8 @@ MYSQL_CONNECTION_XML = """  <connection>
   </connection>"""
 
 PARAMS_XML = """    <parameters>
-      <parameter><name>DB_HOST</name><default_value>localhost</default_value><description>MySQL Host</description></parameter>
-      <parameter><name>DB_PORT</name><default_value>3306</default_value><description>MySQL Port</description></parameter>
+      <parameter><name>DB_HOST</name><default_value>127.0.0.1</default_value><description>MySQL Host</description></parameter>
+      <parameter><name>DB_PORT</name><default_value>3307</default_value><description>MySQL Port</description></parameter>
       <parameter><name>DB_NAME</name><default_value>tokopedia_dw</default_value><description>MySQL Database</description></parameter>
       <parameter><name>DB_USER</name><default_value>root</default_value><description>MySQL User</description></parameter>
       <parameter><name>DB_PASSWORD</name><default_value/><description>MySQL Password</description></parameter>

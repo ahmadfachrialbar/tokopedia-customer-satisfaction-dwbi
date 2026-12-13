@@ -1,0 +1,9 @@
+kpi_id,kpi_name,actual_value,target_value,target_rule,kpi_status,sample_size
+KPI-01,Average Customer Rating,4.6426,4.5,>= 4.50,ACHIEVED,40607
+KPI-02,Positive Review Rate (%),93.2278,90.0,>= 90.00%,ACHIEVED,40607
+KPI-03,Negative Review Rate (%),2.2779,3.0,<= 3.00%,ACHIEVED,40607
+KPI-04,Low Rating Rate (%),6.7722,8.0,<= 8.00%,ACHIEVED,40607
+KPI-05,Total Review,40607.0,40607.0,"Baseline = 40,607",ACHIEVED,40607
+KPI-06,Average Rating per Category (Min Category),4.3784,4.5,>= 4.50 all categories,NOT ACHIEVED,40607
+KPI-07,Products with Negative Reviews Rate (%),12.3635,15.0,<= 15.00%,ACHIEVED,3664
+KPI-08,Review Text Completeness (%),100.0,98.0,>= 98.00%,ACHIEVED,40607

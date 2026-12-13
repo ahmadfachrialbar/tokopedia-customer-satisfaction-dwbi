@@ -1,0 +1,6 @@
+category_key,category_name,standard_category,category_group,total_reviews,unique_products,unique_shops,avg_rating,positive_review_rate_pct,negative_review_rate_pct,low_rating_rate_pct,avg_rating_kpi_status,negative_rate_kpi_status
+1,pertukangan,Tools & Hardware,Home Improvement,1826,60,38,4.6435,94.5235,1.3143,5.4765,ACHIEVED,ACHIEVED
+2,fashion,Fashion,Fashion,8910,1520,46,4.6745,93.6364,2.1661,6.3636,ACHIEVED,ACHIEVED
+3,elektronik,Electronics,Electronics,15897,821,19,4.7575,96.276,1.1826,3.724,ACHIEVED,ACHIEVED
+4,handphone,Mobile Devices,Electronics,6136,721,50,4.3784,85.0717,6.9263,14.9283,NOT ACHIEVED,NOT ACHIEVED
+5,olahraga,Sports,Sports & Outdoors,7838,542,6,4.5797,92.6639,1.212,7.3361,ACHIEVED,ACHIEVED

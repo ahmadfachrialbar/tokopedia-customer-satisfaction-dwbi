@@ -25,8 +25,8 @@ etl/
 ## Parameters (No Hardcoded Credentials)
 
 All `.ktr` and `.kjb` files use Kettle parameters:
-- `DB_HOST` (default `localhost`)
-- `DB_PORT` (default `3306`)
+- `DB_HOST` (default `127.0.0.1`)
+- `DB_PORT` (default `3307`)
 - `DB_NAME` (default `tokopedia_dw`)
 - `DB_USER` (default `root`)
 - `DB_PASSWORD` (default empty)

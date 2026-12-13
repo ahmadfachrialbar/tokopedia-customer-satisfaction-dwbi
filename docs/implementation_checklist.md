@@ -25,10 +25,10 @@
 ## Phase 4 — Pentaho ETL Implementation
 - [x] Create `.ktr` transformations and `.kjb` job in `etl/`
 - [x] Test execution / idempotent rerun and document in `etl/README.md` and `docs/etl_documentation.md`
-- [ ] Commit and push Phase 4
+- [x] Commit and push Phase 4 (`23b18fb`)
 
 ## Phase 5 — KPI SQL Implementation
-- [ ] Implement `database/06_kpi_views.sql` and validate against EDA
+- [x] Implement `database/06_kpi_views.sql` and validate against EDA
 - [ ] Commit and push Phase 5
 
 ## Phase 6 — Data Mining Implementation
